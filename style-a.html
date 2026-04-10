@@ -1,0 +1,298 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>UniEarn - 方案 A：校園活力派</title>
+    
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        primary: '#7C3AED',
+                        secondary: '#A78BFA',
+                        cta: '#22C55E',
+                        bg: '#FAF5FF',
+                        text: '#4C1D95',
+                        surface: '#FFFFFF',
+                        border: '#4C1D95'
+                    },
+                    fontFamily: {
+                        heading: ['"Space Grotesk"', 'sans-serif'],
+                        body: ['"DM Sans"', 'sans-serif'],
+                    },
+                    boxShadow: {
+                        'block': '4px 4px 0px 0px #4C1D95',
+                        'block-lg': '6px 6px 0px 0px #4C1D95',
+                        'block-hover': '2px 2px 0px 0px #4C1D95',
+                    }
+                }
+            }
+        }
+    </script>
+
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+
+    <style>
+        :root {
+            --primary: #7C3AED;
+            --secondary: #A78BFA;
+            --cta: #22C55E;
+            --bg: #FAF5FF;
+            --text: #4C1D95;
+        }
+        
+        body {
+            background-color: #f3e8ff;
+            background-image: radial-gradient(#d8b4fe 1px, transparent 1px);
+            background-size: 24px 24px;
+            font-family: 'DM Sans', sans-serif;
+            color: var(--text);
+            margin: 0;
+            padding: 0;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        /* Phone Mockup Container */
+        .phone-mockup {
+            width: 390px;
+            height: 844px;
+            background-color: var(--bg);
+            border: 8px solid #1e1b4b;
+            border-radius: 48px;
+            overflow: hidden;
+            position: relative;
+            box-shadow: 0 25px 50px -12px rgba(76, 29, 149, 0.25);
+            display: flex;
+            flex-direction: column;
+        }
+
+        /* Scrollable Area */
+        .app-content {
+            flex: 1;
+            overflow-y: auto;
+            overflow-x: hidden;
+            padding-bottom: 100px; /* Space for bottom nav */
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+        .app-content::-webkit-scrollbar {
+            display: none;
+        }
+
+        /* Block UI Interactions */
+        .block-card {
+            transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        .block-card:hover {
+            transform: translate(2px, 2px);
+            box-shadow: 2px 2px 0px 0px var(--text);
+        }
+        
+        .block-btn:active {
+            transform: translate(4px, 4px);
+            box-shadow: 0px 0px 0px 0px var(--text);
+        }
+
+        /* Horizontal Scroll Snap */
+        .snap-x-mandatory {
+            scroll-snap-type: x mandatory;
+        }
+        .snap-center {
+            scroll-snap-align: center;
+        }
+
+        h1, h2, h3, h4, h5, h6 {
+            font-family: 'Space Grotesk', sans-serif;
+        }
+    </style>
+</head>
+<body class="py-12 px-4">
+
+    <!-- Header Outside Phone -->
+    <header class="max-w-2xl text-center mb-12">
+        <a href="index.html" class="inline-flex items-center text-primary font-bold hover:text-text transition-colors duration-200 mb-4 cursor-pointer">
+            <i data-lucide="arrow-left" class="w-4 h-4 mr-2"></i>
+            返回總覽
+        </a>
+        <h1 class="text-4xl md:text-5xl font-heading font-bold text-text mb-4 tracking-tight">方案 A：校園活力派</h1>
+        <p class="text-lg text-text/80 font-body">
+            Vibrant & Block-based. 強烈色塊、幾何圖形與高對比度。適合展現大學生青春活力，大膽的介面設計帶來直覺的微任務體驗。
+        </p>
+    </header>
+
+    <!-- Phone Mockup -->
+    <div class="phone-mockup">
+        
+        <!-- Top Nav -->
+        <div class="sticky top-0 z-20 bg-bg border-b-4 border-text px-6 py-4 flex justify-between items-center">
+            <div class="font-heading font-black text-2xl text-primary tracking-tighter">
+                UniEarn
+            </div>
+            <div class="flex items-center gap-2 bg-[#FDE047] border-2 border-text shadow-block px-3 py-1.5 rounded-full cursor-pointer block-card">
+                <i data-lucide="coins" class="w-4 h-4 text-text"></i>
+                <span class="font-bold text-sm text-text">50 UC</span>
+            </div>
+        </div>
+
+        <!-- App Content -->
+        <div class="app-content bg-bg">
+            
+            <!-- Hero / Welcome -->
+            <div class="p-6">
+                <h2 class="font-heading font-bold text-3xl text-text mb-2 leading-tight">早安，同學！<br>今天想賺點什麼？</h2>
+            </div>
+
+            <!-- Categories (Horizontal Scroll) -->
+            <div class="flex overflow-x-auto snap-x-mandatory gap-4 px-6 pb-6 pt-2 hide-scrollbar">
+                <div class="snap-center shrink-0 w-24 bg-primary text-surface border-2 border-text shadow-block rounded-2xl p-3 flex flex-col items-center justify-center cursor-pointer block-card">
+                    <i data-lucide="coffee" class="w-8 h-8 mb-2"></i>
+                    <span class="font-bold text-sm">代買跑腿</span>
+                </div>
+                <div class="snap-center shrink-0 w-24 bg-secondary text-text border-2 border-text shadow-block rounded-2xl p-3 flex flex-col items-center justify-center cursor-pointer block-card">
+                    <i data-lucide="book-open" class="w-8 h-8 mb-2"></i>
+                    <span class="font-bold text-sm">課業輔導</span>
+                </div>
+                <div class="snap-center shrink-0 w-24 bg-[#FDE047] text-text border-2 border-text shadow-block rounded-2xl p-3 flex flex-col items-center justify-center cursor-pointer block-card">
+                    <i data-lucide="wrench" class="w-8 h-8 mb-2"></i>
+                    <span class="font-bold text-sm">生活互助</span>
+                </div>
+                <div class="snap-center shrink-0 w-24 bg-[#FBCFE8] text-text border-2 border-text shadow-block rounded-2xl p-3 flex flex-col items-center justify-center cursor-pointer block-card">
+                    <i data-lucide="more-horizontal" class="w-8 h-8 mb-2"></i>
+                    <span class="font-bold text-sm">其他</span>
+                </div>
+            </div>
+
+            <!-- Task Hall Title -->
+            <div class="px-6 flex justify-between items-end mb-4">
+                <h3 class="font-heading font-bold text-2xl text-text">任務大廳</h3>
+                <span class="text-sm font-bold text-primary cursor-pointer hover:underline">查看全部</span>
+            </div>
+
+            <!-- Task List -->
+            <div class="px-6 space-y-6 pb-8">
+                
+                <!-- Expanded Task Card (State Example) -->
+                <div class="bg-surface border-2 border-text shadow-block-lg rounded-3xl overflow-hidden block-card">
+                    <div class="bg-[#FDE047] border-b-2 border-text px-4 py-2 flex justify-between items-center">
+                        <span class="font-bold text-xs px-2 py-1 bg-surface border-2 border-text rounded-full">急件</span>
+                        <span class="font-heading font-bold text-xl text-text">150 UC</span>
+                    </div>
+                    <div class="p-5">
+                        <h4 class="font-heading font-bold text-xl mb-3 leading-snug">幫忙買大門口的滷味，微辣不要蔥</h4>
+                        
+                        <!-- Details (Expanded info) -->
+                        <div class="bg-bg border-2 border-text rounded-xl p-4 mb-4 space-y-3">
+                            <div class="flex items-center text-sm font-medium">
+                                <div class="w-8 h-8 rounded-full bg-secondary border-2 border-text flex items-center justify-center mr-3">
+                                    <i data-lucide="map-pin" class="w-4 h-4 text-text"></i>
+                                </div>
+                                女二舍 3 樓交誼廳
+                            </div>
+                            <div class="flex items-center text-sm font-medium">
+                                <div class="w-8 h-8 rounded-full bg-[#FBCFE8] border-2 border-text flex items-center justify-center mr-3">
+                                    <i data-lucide="clock" class="w-4 h-4 text-text"></i>
+                                </div>
+                                今晚 20:00 前送達
+                            </div>
+                            <div class="flex items-center text-sm font-medium">
+                                <div class="w-8 h-8 rounded-full bg-primary text-surface border-2 border-text flex items-center justify-center mr-3">
+                                    <i data-lucide="message-square" class="w-4 h-4"></i>
+                                </div>
+                                備註：滷味攤在全家旁邊，錢已含代購費
+                            </div>
+                        </div>
+
+                        <!-- CTA -->
+                        <button class="w-full bg-cta text-surface font-heading font-bold text-lg py-4 rounded-xl border-2 border-text shadow-block block-btn transition-all duration-200 flex items-center justify-center cursor-pointer">
+                            <i data-lucide="zap" class="w-5 h-5 mr-2"></i>
+                            一鍵接單
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Normal Task Card 1 -->
+                <div class="bg-surface border-2 border-text shadow-block rounded-3xl p-5 cursor-pointer block-card">
+                    <div class="flex justify-between items-start mb-2">
+                        <h4 class="font-heading font-bold text-lg pr-4 leading-tight">微積分考古題詳解求借印</h4>
+                        <span class="font-heading font-bold text-lg text-primary shrink-0">50 UC</span>
+                    </div>
+                    <div class="flex items-center gap-4 text-sm font-medium text-text/70 mt-4">
+                        <div class="flex items-center">
+                            <i data-lucide="map-pin" class="w-4 h-4 mr-1"></i> 圖書館
+                        </div>
+                        <div class="flex items-center">
+                            <i data-lucide="clock" class="w-4 h-4 mr-1"></i> 10分鐘前
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Normal Task Card 2 -->
+                <div class="bg-surface border-2 border-text shadow-block rounded-3xl p-5 cursor-pointer block-card">
+                    <div class="flex justify-between items-start mb-2">
+                        <h4 class="font-heading font-bold text-lg pr-4 leading-tight">找人幫忙組裝 IKEA 櫃子，有工具佳</h4>
+                        <span class="font-heading font-bold text-lg text-primary shrink-0">300 UC</span>
+                    </div>
+                    <div class="flex items-center gap-4 text-sm font-medium text-text/70 mt-4">
+                        <div class="flex items-center">
+                            <i data-lucide="map-pin" class="w-4 h-4 mr-1"></i> 男三舍
+                        </div>
+                        <div class="flex items-center">
+                            <i data-lucide="clock" class="w-4 h-4 mr-1"></i> 1小時前
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+
+        <!-- Post Task FAB -->
+        <div class="absolute bottom-24 right-6 z-30">
+            <button class="bg-primary text-surface w-16 h-16 rounded-2xl border-2 border-text shadow-block flex items-center justify-center block-btn transition-all duration-200 cursor-pointer group">
+                <i data-lucide="plus" class="w-8 h-8 group-hover:rotate-90 transition-transform duration-300"></i>
+            </button>
+        </div>
+
+        <!-- Bottom Navigation -->
+        <div class="absolute bottom-0 w-full bg-surface border-t-4 border-text px-6 py-4 flex justify-between items-center z-20 pb-8 rounded-b-[40px]">
+            <div class="flex flex-col items-center cursor-pointer text-text hover:text-primary transition-colors duration-200">
+                <i data-lucide="home" class="w-6 h-6 mb-1"></i>
+                <span class="text-[10px] font-bold">首頁</span>
+            </div>
+            <div class="flex flex-col items-center cursor-pointer text-primary transition-colors duration-200">
+                <div class="relative">
+                    <i data-lucide="layout-grid" class="w-6 h-6 mb-1"></i>
+                    <span class="absolute -top-1 -right-1 w-2.5 h-2.5 bg-cta rounded-full border-2 border-surface"></span>
+                </div>
+                <span class="text-[10px] font-bold">任務大廳</span>
+            </div>
+            <div class="flex flex-col items-center cursor-pointer text-text/60 hover:text-primary transition-colors duration-200">
+                <i data-lucide="wallet" class="w-6 h-6 mb-1"></i>
+                <span class="text-[10px] font-bold">錢包</span>
+            </div>
+            <div class="flex flex-col items-center cursor-pointer text-text/60 hover:text-primary transition-colors duration-200">
+                <i data-lucide="user" class="w-6 h-6 mb-1"></i>
+                <span class="text-[10px] font-bold">我的</span>
+            </div>
+        </div>
+
+    </div>
+
+    <!-- Initialize Lucide Icons -->
+    <script>
+        lucide.createIcons();
+    </script>
+</body>
+</html>
