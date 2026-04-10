@@ -1,0 +1,401 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>UniEarn Style Guide 總覽</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'system-ui', 'sans-serif'],
+          },
+        }
+      }
+    }
+  </script>
+  <style>
+    body { font-family: 'Inter', system-ui, sans-serif; }
+
+    .card-a {
+      background: linear-gradient(135deg, #7C3AED 0%, #A78BFA 100%);
+    }
+    .card-b {
+      background: linear-gradient(135deg, #4F46E5 0%, #818CF8 100%);
+    }
+    .card-c {
+      background: linear-gradient(135deg, #2563EB 0%, #60A5FA 100%);
+    }
+    .card-d {
+      background: linear-gradient(135deg, #0F172A 0%, #1E293B 100%);
+    }
+
+    .style-card {
+      transition: transform 300ms cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 300ms ease;
+      cursor: pointer;
+    }
+    .style-card:hover {
+      transform: translateY(-8px);
+      box-shadow: 0 20px 40px rgba(0,0,0,0.15);
+    }
+
+    .color-dot {
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      border: 2px solid rgba(255,255,255,0.3);
+      display: inline-block;
+    }
+
+    .tag {
+      display: inline-block;
+      padding: 4px 12px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 500;
+      background: rgba(255,255,255,0.15);
+      color: white;
+      backdrop-filter: blur(4px);
+    }
+
+    .phone-preview {
+      width: 140px;
+      height: 280px;
+      border-radius: 24px;
+      border: 3px solid rgba(255,255,255,0.2);
+      overflow: hidden;
+      flex-shrink: 0;
+      position: relative;
+    }
+    .phone-preview::before {
+      content: '';
+      position: absolute;
+      top: 8px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 40px;
+      height: 6px;
+      background: rgba(0,0,0,0.3);
+      border-radius: 3px;
+      z-index: 10;
+    }
+
+    @keyframes float {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-6px); }
+    }
+    .float-anim {
+      animation: float 3s ease-in-out infinite;
+    }
+
+    .comparison-table td, .comparison-table th {
+      padding: 12px 16px;
+      text-align: center;
+      border-bottom: 1px solid #E2E8F0;
+    }
+    .comparison-table th {
+      font-weight: 600;
+      color: #334155;
+      background: #F8FAFC;
+    }
+    .comparison-table tr:hover {
+      background: #F8FAFC;
+    }
+  </style>
+</head>
+<body class="bg-gray-50 min-h-screen">
+
+  <!-- Hero Header -->
+  <header class="bg-white border-b border-gray-200">
+    <div class="max-w-6xl mx-auto px-6 py-12 md:py-20 text-center">
+      <div class="inline-flex items-center gap-2 bg-violet-50 text-violet-700 px-4 py-2 rounded-full text-sm font-medium mb-6">
+        <i data-lucide="palette" class="w-4 h-4"></i>
+        UniEarn Design System
+      </div>
+      <h1 class="text-4xl md:text-5xl font-extrabold text-gray-900 mb-4 tracking-tight">
+        Style Guide 方案總覽
+      </h1>
+      <p class="text-lg text-gray-500 max-w-2xl mx-auto leading-relaxed">
+        4 套設計方案，各有特色。點擊卡片查看互動式 Demo，<br class="hidden md:block">
+        選擇最適合 UniEarn 校園微型勞務媒合平台的視覺風格。
+      </p>
+    </div>
+  </header>
+
+  <!-- Style Cards Grid -->
+  <main class="max-w-6xl mx-auto px-6 py-12">
+
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-8 mb-16">
+
+      <!-- Card A -->
+      <a href="style-a.html" class="style-card block rounded-2xl overflow-hidden card-a">
+        <div class="p-8 text-white">
+          <div class="flex items-start justify-between mb-6">
+            <div>
+              <div class="tag mb-3">MVP 適合度 ⭐⭐⭐⭐</div>
+              <h2 class="text-2xl font-bold mb-1">方案 A</h2>
+              <h3 class="text-xl font-semibold opacity-90">校園活力派</h3>
+              <p class="text-sm opacity-70 mt-1">Vibrant & Block-based</p>
+            </div>
+            <div class="phone-preview card-a float-anim" style="animation-delay: 0s;">
+              <div style="background: #FAF5FF; height: 100%; padding: 8px;">
+                <div style="background: #7C3AED; height: 28px; border-radius: 0 0 8px 8px; margin: -8px -8px 8px -8px;"></div>
+                <div style="background: white; border-radius: 8px; height: 48px; margin-bottom: 6px; border-left: 4px solid #22C55E;"></div>
+                <div style="background: white; border-radius: 8px; height: 48px; margin-bottom: 6px; border-left: 4px solid #7C3AED;"></div>
+                <div style="background: white; border-radius: 8px; height: 48px; border-left: 4px solid #A78BFA;"></div>
+              </div>
+            </div>
+          </div>
+          <p class="text-sm opacity-80 mb-4 leading-relaxed">
+            大膽色塊、幾何形狀、高對比度。紫綠配色傳達「信任 + 交易」語義，年輕族群辨識度極高。
+          </p>
+          <div class="flex items-center gap-3 mb-4">
+            <span class="color-dot" style="background: #7C3AED;"></span>
+            <span class="color-dot" style="background: #A78BFA;"></span>
+            <span class="color-dot" style="background: #22C55E;"></span>
+            <span class="color-dot" style="background: #FAF5FF;"></span>
+            <span class="color-dot" style="background: #4C1D95;"></span>
+          </div>
+          <div class="flex items-center gap-2 text-sm opacity-70">
+            <span>Space Grotesk + DM Sans</span>
+            <span class="mx-1">·</span>
+            <span>Marketplace 模式</span>
+          </div>
+          <div class="mt-6 flex items-center gap-2 text-sm font-semibold">
+            查看 Demo
+            <i data-lucide="arrow-right" class="w-4 h-4"></i>
+          </div>
+        </div>
+      </a>
+
+      <!-- Card B -->
+      <a href="style-b.html" class="style-card block rounded-2xl overflow-hidden card-b">
+        <div class="p-8 text-white">
+          <div class="flex items-start justify-between mb-6">
+            <div>
+              <div class="tag mb-3">MVP 適合度 ⭐⭐⭐</div>
+              <h2 class="text-2xl font-bold mb-1">方案 B</h2>
+              <h3 class="text-xl font-semibold opacity-90">圓潤友善派</h3>
+              <p class="text-sm opacity-70 mt-1">Claymorphism</p>
+            </div>
+            <div class="phone-preview card-b float-anim" style="animation-delay: 0.5s;">
+              <div style="background: #EEF2FF; height: 100%; padding: 8px;">
+                <div style="background: #4F46E5; height: 28px; border-radius: 0 0 12px 12px; margin: -8px -8px 8px -8px;"></div>
+                <div style="background: white; border-radius: 16px; height: 48px; margin-bottom: 6px; border: 3px solid #818CF8;"></div>
+                <div style="background: white; border-radius: 16px; height: 48px; margin-bottom: 6px; border: 3px solid #818CF8;"></div>
+                <div style="background: white; border-radius: 16px; height: 48px; border: 3px solid #F97316;"></div>
+              </div>
+            </div>
+          </div>
+          <p class="text-sm opacity-80 mb-4 leading-relaxed">
+            軟 3D 黏土風格，圓角厚邊框，柔和陰影。像 Duolingo 般親和，降低金融交易的心理門檻。
+          </p>
+          <div class="flex items-center gap-3 mb-4">
+            <span class="color-dot" style="background: #4F46E5;"></span>
+            <span class="color-dot" style="background: #818CF8;"></span>
+            <span class="color-dot" style="background: #F97316;"></span>
+            <span class="color-dot" style="background: #EEF2FF;"></span>
+            <span class="color-dot" style="background: #1E1B4B;"></span>
+          </div>
+          <div class="flex items-center gap-2 text-sm opacity-70">
+            <span>Fredoka + Nunito</span>
+            <span class="mx-1">·</span>
+            <span>Community 模式</span>
+          </div>
+          <div class="mt-6 flex items-center gap-2 text-sm font-semibold">
+            查看 Demo
+            <i data-lucide="arrow-right" class="w-4 h-4"></i>
+          </div>
+        </div>
+      </a>
+
+      <!-- Card C -->
+      <a href="style-c.html" class="style-card block rounded-2xl overflow-hidden card-c">
+        <div class="p-8 text-white">
+          <div class="flex items-start justify-between mb-6">
+            <div>
+              <div class="tag mb-3" style="background: rgba(255,255,255,0.25);">MVP 首選 ⭐⭐⭐⭐⭐</div>
+              <h2 class="text-2xl font-bold mb-1">方案 C</h2>
+              <h3 class="text-xl font-semibold opacity-90">極簡信任派</h3>
+              <p class="text-sm opacity-70 mt-1">Flat Design + Micro-interactions</p>
+            </div>
+            <div class="phone-preview card-c float-anim" style="animation-delay: 1s;">
+              <div style="background: #FFFFFF; height: 100%; padding: 8px;">
+                <div style="background: #2563EB; height: 28px; border-radius: 0 0 4px 4px; margin: -8px -8px 8px -8px;"></div>
+                <div style="background: #F8FAFC; border-radius: 4px; height: 48px; margin-bottom: 6px; border: 1px solid #E2E8F0;"></div>
+                <div style="background: #F8FAFC; border-radius: 4px; height: 48px; margin-bottom: 6px; border: 1px solid #E2E8F0;"></div>
+                <div style="background: #16A34A; border-radius: 4px; height: 32px; margin-top: 10px;"></div>
+              </div>
+            </div>
+          </div>
+          <p class="text-sm opacity-80 mb-4 leading-relaxed">
+            零陰影零漸層，純色塊 + 1px 邊線。WCAG AAA 等級，效能最佳。像 LINE Pay 般可靠專業。
+          </p>
+          <div class="flex items-center gap-3 mb-4">
+            <span class="color-dot" style="background: #2563EB;"></span>
+            <span class="color-dot" style="background: #60A5FA;"></span>
+            <span class="color-dot" style="background: #16A34A;"></span>
+            <span class="color-dot" style="background: #FFFFFF; border-color: #CBD5E1;"></span>
+            <span class="color-dot" style="background: #0F172A;"></span>
+          </div>
+          <div class="flex items-center gap-2 text-sm opacity-70">
+            <span>Poppins + Open Sans</span>
+            <span class="mx-1">·</span>
+            <span>Minimal 模式</span>
+          </div>
+          <div class="mt-6 flex items-center gap-2 text-sm font-semibold">
+            查看 Demo
+            <i data-lucide="arrow-right" class="w-4 h-4"></i>
+          </div>
+        </div>
+      </a>
+
+      <!-- Card D -->
+      <a href="style-d.html" class="style-card block rounded-2xl overflow-hidden card-d">
+        <div class="p-8 text-white">
+          <div class="flex items-start justify-between mb-6">
+            <div>
+              <div class="tag mb-3">MVP 適合度 ⭐⭐⭐</div>
+              <h2 class="text-2xl font-bold mb-1">方案 D</h2>
+              <h3 class="text-xl font-semibold opacity-90">暗黑科技派</h3>
+              <p class="text-sm opacity-70 mt-1">Dark Mode OLED</p>
+            </div>
+            <div class="phone-preview float-anim" style="background: #0F172A; animation-delay: 1.5s;">
+              <div style="height: 100%; padding: 8px; padding-top: 20px;">
+                <div style="background: #1E293B; border-radius: 8px; height: 48px; margin-bottom: 6px; border: 1px solid #334155;"></div>
+                <div style="background: #1E293B; border-radius: 8px; height: 48px; margin-bottom: 6px; border: 1px solid #334155;"></div>
+                <div style="width: 36px; height: 36px; border-radius: 50%; background: linear-gradient(135deg, #F59E0B, #FBBF24); margin: 10px auto; box-shadow: 0 0 12px rgba(245,158,11,0.4);"></div>
+              </div>
+            </div>
+          </div>
+          <p class="text-sm opacity-80 mb-4 leading-relaxed">
+            深黑底色搭配金色 UniCoin 意象，高對比微光暈。像 Discord 般酷炫，適合夜間使用場景。
+          </p>
+          <div class="flex items-center gap-3 mb-4">
+            <span class="color-dot" style="background: #F59E0B;"></span>
+            <span class="color-dot" style="background: #FBBF24;"></span>
+            <span class="color-dot" style="background: #8B5CF6;"></span>
+            <span class="color-dot" style="background: #0F172A; border-color: #475569;"></span>
+            <span class="color-dot" style="background: #F8FAFC;"></span>
+          </div>
+          <div class="flex items-center gap-2 text-sm opacity-70">
+            <span>IBM Plex Sans</span>
+            <span class="mx-1">·</span>
+            <span>Minimal Dark 模式</span>
+          </div>
+          <div class="mt-6 flex items-center gap-2 text-sm font-semibold">
+            查看 Demo
+            <i data-lucide="arrow-right" class="w-4 h-4"></i>
+          </div>
+        </div>
+      </a>
+
+    </div>
+
+    <!-- Comparison Table -->
+    <section class="bg-white rounded-2xl border border-gray-200 overflow-hidden mb-16">
+      <div class="px-8 py-6 border-b border-gray-200">
+        <h2 class="text-xl font-bold text-gray-900">方案對比速查</h2>
+      </div>
+      <div class="overflow-x-auto">
+        <table class="comparison-table w-full text-sm">
+          <thead>
+            <tr>
+              <th class="text-left pl-8">維度</th>
+              <th>A 校園活力</th>
+              <th>B 圓潤友善</th>
+              <th>C 極簡信任</th>
+              <th>D 暗黑科技</th>
+            </tr>
+          </thead>
+          <tbody class="text-gray-600">
+            <tr>
+              <td class="text-left pl-8 font-medium text-gray-900">視覺印象</td>
+              <td>大膽、年輕</td>
+              <td>可愛、親和</td>
+              <td>專業、可靠</td>
+              <td>酷炫、科技</td>
+            </tr>
+            <tr>
+              <td class="text-left pl-8 font-medium text-gray-900">開發複雜度</td>
+              <td>中</td>
+              <td>中高</td>
+              <td class="text-green-600 font-semibold">低</td>
+              <td>中</td>
+            </tr>
+            <tr>
+              <td class="text-left pl-8 font-medium text-gray-900">效能</td>
+              <td>好</td>
+              <td>好</td>
+              <td class="text-green-600 font-semibold">最佳</td>
+              <td>最佳</td>
+            </tr>
+            <tr>
+              <td class="text-left pl-8 font-medium text-gray-900">無障礙等級</td>
+              <td>WCAG AA</td>
+              <td>WCAG AA</td>
+              <td class="text-green-600 font-semibold">WCAG AAA</td>
+              <td>WCAG AAA</td>
+            </tr>
+            <tr>
+              <td class="text-left pl-8 font-medium text-gray-900">品牌辨識度</td>
+              <td>高</td>
+              <td>高</td>
+              <td>中</td>
+              <td>高</td>
+            </tr>
+            <tr>
+              <td class="text-left pl-8 font-medium text-gray-900">參考產品</td>
+              <td>Notion, Linear</td>
+              <td>Duolingo</td>
+              <td>LINE Pay, 街口</td>
+              <td>Discord</td>
+            </tr>
+            <tr>
+              <td class="text-left pl-8 font-medium text-gray-900">字體</td>
+              <td>Space Grotesk<br>+ DM Sans</td>
+              <td>Fredoka<br>+ Nunito</td>
+              <td>Poppins<br>+ Open Sans</td>
+              <td>IBM Plex Sans</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- Recommendation -->
+    <section class="bg-gradient-to-r from-blue-50 to-violet-50 rounded-2xl border border-blue-100 p-8 mb-12">
+      <div class="flex items-start gap-4">
+        <div class="flex-shrink-0 w-10 h-10 bg-blue-100 rounded-xl flex items-center justify-center">
+          <i data-lucide="lightbulb" class="w-5 h-5 text-blue-600"></i>
+        </div>
+        <div>
+          <h3 class="font-bold text-gray-900 text-lg mb-2">建議</h3>
+          <p class="text-gray-600 leading-relaxed">
+            <strong>MVP 首選：方案 C（極簡信任派）</strong>— 開發成本最低、效能最佳、與支付類 App 心智模型一致，適合快速上線驗證。
+          </p>
+          <p class="text-gray-600 leading-relaxed mt-2">
+            <strong>長期品牌：方案 A（校園活力派）</strong>— 如果想建立獨特的校園品牌印象，可在 MVP 驗證完成後逐步遷移至此方案。
+          </p>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Footer -->
+  <footer class="border-t border-gray-200 py-8">
+    <div class="max-w-6xl mx-auto px-6 text-center text-sm text-gray-400">
+      UniEarn Style Guide · Generated from PRD.md · Powered by ui-ux-pro-max
+    </div>
+  </footer>
+
+  <script>lucide.createIcons();</script>
+</body>
+</html>
