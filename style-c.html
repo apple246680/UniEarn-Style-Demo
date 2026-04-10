@@ -1,0 +1,289 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>UniEarn - Style C (極簡信任派)</title>
+    
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;500;600;700&family=Poppins:wght@500;600;700&display=swap" rel="stylesheet">
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        primary: '#2563EB',
+                        secondary: '#60A5FA',
+                        cta: '#16A34A',
+                        bg: '#FFFFFF',
+                        surface: '#F8FAFC',
+                        text: '#0F172A',
+                        muted: '#475569',
+                        border: '#E2E8F0',
+                    },
+                    fontFamily: {
+                        poppins: ['Poppins', 'sans-serif'],
+                        opensans: ['Open Sans', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+    
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    
+    <!-- Custom Styles for Absolute Flatness -->
+    <style>
+        :root {
+            /* Design Tokens */
+            --transition-fast: 100ms ease-out;
+            --border-width: 1px;
+        }
+
+        /* Enforce absolute flatness - No shadows or gradients anywhere */
+        * {
+            box-shadow: none !important;
+            text-shadow: none !important;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        /* Hide Scrollbar for a cleaner mock */
+        .no-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+        .no-scrollbar {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+
+        /* Micro-interactions: Color and Opacity only (No scale/transform) */
+        .interactive-element {
+            transition: background-color var(--transition-fast), 
+                        border-color var(--transition-fast), 
+                        color var(--transition-fast), 
+                        opacity var(--transition-fast);
+        }
+        
+        .interactive-element:hover {
+            opacity: 0.9;
+        }
+        
+        .interactive-element:active {
+            background-color: rgba(0, 0, 0, 0.05);
+            opacity: 1;
+        }
+
+        .btn-primary:active {
+            background-color: #1D4ED8; /* blue-700 */
+        }
+
+        .btn-cta:active {
+            background-color: #15803D; /* green-700 */
+        }
+        
+        .tab-active {
+            color: #2563EB;
+        }
+        .tab-active::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 20%;
+            right: 20%;
+            height: 2px;
+            background-color: #2563EB;
+        }
+    </style>
+</head>
+<body class="bg-gray-100 min-h-screen font-opensans text-text py-10 flex flex-col items-center">
+
+    <!-- Outer Header -->
+    <div class="max-w-[800px] w-full px-6 mb-8">
+        <a href="index.html" class="inline-flex items-center text-primary hover:text-blue-800 font-medium mb-4 interactive-element cursor-pointer">
+            <i data-lucide="arrow-left" class="w-4 h-4 mr-2"></i> 返回總覽
+        </a>
+        <h1 class="text-3xl font-poppins font-bold text-text mb-3 tracking-tight">方案 C：極簡信任派</h1>
+        <div class="flex flex-wrap gap-2 mb-4">
+            <span class="px-2 py-1 bg-white border border-border text-xs font-semibold tracking-wider text-muted">FLAT DESIGN</span>
+            <span class="px-2 py-1 bg-white border border-border text-xs font-semibold tracking-wider text-muted">MICRO-INTERACTIONS</span>
+            <span class="px-2 py-1 bg-white border border-border text-xs font-semibold tracking-wider text-muted">WCAG AAA</span>
+        </div>
+        <p class="text-muted leading-relaxed max-w-2xl">
+            A hyper-clean, banking-app-like interface designed to maximize trust in the escrow system. 
+            Zero shadows, zero gradients. Relies entirely on 1px borders, high-contrast typography, and 100ms micro-interactions (color/opacity shifts only) for a highly responsive feel.
+        </p>
+    </div>
+
+    <!-- Phone Frame Mockup -->
+    <div class="w-[390px] h-[844px] bg-bg border-4 border-slate-800 rounded-[2.5rem] relative overflow-hidden flex flex-col mx-auto bg-surface">
+        
+        <!-- Status Bar Placeholder -->
+        <div class="h-12 w-full bg-bg flex justify-between items-center px-6 text-xs font-medium z-20 shrink-0">
+            <span>9:41</span>
+            <div class="flex items-center gap-1.5">
+                <i data-lucide="signal" class="w-3.5 h-3.5"></i>
+                <i data-lucide="wifi" class="w-3.5 h-3.5"></i>
+                <i data-lucide="battery-full" class="w-4 h-4"></i>
+            </div>
+        </div>
+
+        <!-- App Header -->
+        <header class="h-14 bg-bg border-b border-border flex items-center justify-between px-5 shrink-0 z-10">
+            <div class="flex items-center gap-2">
+                <div class="w-7 h-7 bg-primary flex items-center justify-center text-white font-poppins font-bold text-sm">U</div>
+                <span class="font-poppins font-bold text-lg tracking-tight">UniEarn</span>
+            </div>
+            <div class="flex items-center gap-2 border border-border px-3 py-1.5 bg-surface interactive-element cursor-pointer">
+                <i data-lucide="wallet" class="w-4 h-4 text-primary"></i>
+                <span class="font-poppins font-semibold text-sm">50 UC</span>
+            </div>
+        </header>
+
+        <!-- Main Content (Scrollable) -->
+        <main class="flex-1 overflow-y-auto no-scrollbar pb-24 relative">
+            
+            <!-- Section Title -->
+            <div class="px-5 pt-6 pb-4">
+                <h2 class="text-xl font-poppins font-bold text-text">任務大廳</h2>
+                <p class="text-sm text-muted mt-1">最新校園互助需求</p>
+            </div>
+
+            <!-- Task List -->
+            <div class="px-5 flex flex-col gap-3">
+                
+                <!-- Task Card 1 (Standard) -->
+                <div class="bg-bg border border-border p-4 interactive-element cursor-pointer group hover:border-primary">
+                    <div class="flex justify-between items-start mb-2">
+                        <h3 class="font-semibold text-base text-text group-hover:text-primary transition-colors">幫買學餐二樓自助餐</h3>
+                        <span class="font-poppins font-bold text-primary text-lg">15 UC</span>
+                    </div>
+                    <div class="flex items-center gap-4 text-sm text-muted mt-3">
+                        <div class="flex items-center gap-1.5">
+                            <i data-lucide="map-pin" class="w-4 h-4"></i>
+                            <span>女宿 A 棟</span>
+                        </div>
+                        <div class="flex items-center gap-1.5">
+                            <i data-lucide="clock" class="w-4 h-4"></i>
+                            <span>10 分鐘前</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Task Card 2 (Expanded State) -->
+                <div class="bg-bg border border-primary relative">
+                    <!-- Top Blue Accent Line (Flat) -->
+                    <div class="absolute top-0 left-0 right-0 h-1 bg-primary"></div>
+                    
+                    <div class="p-4">
+                        <div class="flex justify-between items-start mb-2">
+                            <h3 class="font-semibold text-base text-text">代佔圖書館四樓座位</h3>
+                            <span class="font-poppins font-bold text-primary text-lg">25 UC</span>
+                        </div>
+                        
+                        <div class="py-3 mt-2 border-t border-border border-dashed flex flex-col gap-2">
+                            <div class="flex items-start gap-2 text-sm">
+                                <span class="text-muted min-w-[60px]">任務詳情</span>
+                                <span class="text-text">需要靠窗有插座的位子，大約早上 9 點到，到了會發暗號核對。</span>
+                            </div>
+                            <div class="flex items-center gap-2 text-sm mt-1">
+                                <span class="text-muted min-w-[60px]">交易擔保</span>
+                                <span class="flex items-center text-cta font-medium">
+                                    <i data-lucide="shield-check" class="w-4 h-4 mr-1"></i> 已託管 25 UC
+                                </span>
+                            </div>
+                        </div>
+
+                        <!-- CTA Button -->
+                        <button class="w-full mt-2 bg-cta text-white font-semibold py-3 flex items-center justify-center gap-2 interactive-element btn-cta cursor-pointer">
+                            <i data-lucide="check-circle" class="w-5 h-5"></i>
+                            一鍵接單
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Task Card 3 (Standard) -->
+                <div class="bg-bg border border-border p-4 interactive-element cursor-pointer group hover:border-primary">
+                    <div class="flex justify-between items-start mb-2">
+                        <h3 class="font-semibold text-base text-text group-hover:text-primary transition-colors">系辦拿包裹送至男宿</h3>
+                        <span class="font-poppins font-bold text-primary text-lg">10 UC</span>
+                    </div>
+                    <div class="flex items-center gap-4 text-sm text-muted mt-3">
+                        <div class="flex items-center gap-1.5">
+                            <i data-lucide="map-pin" class="w-4 h-4"></i>
+                            <span>資工系辦</span>
+                        </div>
+                        <div class="flex items-center gap-1.5">
+                            <i data-lucide="clock" class="w-4 h-4"></i>
+                            <span>1 小時前</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Task Card 4 (Standard) -->
+                <div class="bg-bg border border-border p-4 interactive-element cursor-pointer group hover:border-primary mb-6">
+                    <div class="flex justify-between items-start mb-2">
+                        <h3 class="font-semibold text-base text-text group-hover:text-primary transition-colors">影印普物筆記</h3>
+                        <span class="font-poppins font-bold text-primary text-lg">5 UC</span>
+                    </div>
+                    <div class="flex items-center gap-4 text-sm text-muted mt-3">
+                        <div class="flex items-center gap-1.5">
+                            <i data-lucide="map-pin" class="w-4 h-4"></i>
+                            <span>校門口影印店</span>
+                        </div>
+                        <div class="flex items-center gap-1.5">
+                            <i data-lucide="clock" class="w-4 h-4"></i>
+                            <span>2 小時前</span>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </main>
+
+        <!-- Floating Action Button (Flat) -->
+        <button class="absolute bottom-[88px] right-5 w-[52px] h-[52px] bg-primary text-white flex items-center justify-center interactive-element btn-primary cursor-pointer z-30">
+            <i data-lucide="plus" class="w-6 h-6"></i>
+        </button>
+
+        <!-- Bottom Navigation -->
+        <nav class="absolute bottom-0 left-0 right-0 h-[68px] bg-bg border-t border-border flex justify-around items-center z-20 pb-2">
+            
+            <div class="flex flex-col items-center justify-center w-full h-full relative text-muted interactive-element cursor-pointer">
+                <i data-lucide="home" class="w-5 h-5 mb-1"></i>
+                <span class="text-[10px] font-medium">首頁</span>
+            </div>
+            
+            <div class="flex flex-col items-center justify-center w-full h-full relative text-primary tab-active cursor-pointer">
+                <i data-lucide="list" class="w-5 h-5 mb-1"></i>
+                <span class="text-[10px] font-medium font-bold">大廳</span>
+            </div>
+            
+            <div class="flex flex-col items-center justify-center w-full h-full relative text-muted interactive-element cursor-pointer">
+                <i data-lucide="wallet" class="w-5 h-5 mb-1"></i>
+                <span class="text-[10px] font-medium">錢包</span>
+            </div>
+            
+            <div class="flex flex-col items-center justify-center w-full h-full relative text-muted interactive-element cursor-pointer">
+                <i data-lucide="user" class="w-5 h-5 mb-1"></i>
+                <span class="text-[10px] font-medium">我的</span>
+            </div>
+
+        </nav>
+
+        <!-- Home Indicator -->
+        <div class="absolute bottom-1 left-1/2 -translate-x-1/2 w-1/3 h-1 bg-text rounded-full z-30"></div>
+
+    </div>
+
+    <!-- Initialize Lucide Icons -->
+    <script>
+        lucide.createIcons();
+    </script>
+</body>
+</html>

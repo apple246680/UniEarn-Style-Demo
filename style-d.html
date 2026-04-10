@@ -1,0 +1,335 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>UniEarn Style D: 暗黑科技派</title>
+    
+    <!-- Google Fonts: IBM Plex Sans -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        primary: '#F59E0B',     // Gold
+                        secondary: '#FBBF24',   // Light Gold
+                        cta: '#8B5CF6',         // Purple
+                        bg: '#0F172A',          // Deep Navy
+                        surface: '#1E293B',     // Dark Slate
+                        textPrimary: '#F8FAFC', // Near-white
+                        textMuted: '#94A3B8',   // Muted
+                        border: '#334155'       // Subtle border
+                    },
+                    fontFamily: {
+                        sans: ['"IBM Plex Sans"', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+    
+    <style>
+        :root {
+            --color-primary: #F59E0B;
+            --color-cta: #8B5CF6;
+        }
+
+        body {
+            background-color: #030712;
+            color: #F8FAFC;
+            font-family: 'IBM Plex Sans', sans-serif;
+            -webkit-font-smoothing: antialiased;
+        }
+        
+        /* Glow Effects */
+        .glow-text-gold {
+            text-shadow: 0 0 10px rgba(245, 158, 11, 0.4);
+        }
+        
+        .glow-bg-purple {
+            box-shadow: 0 0 15px rgba(139, 92, 246, 0.4);
+        }
+        
+        .glow-bg-gold {
+            box-shadow: 0 0 15px rgba(245, 158, 11, 0.3);
+        }
+
+        /* Coin CSS */
+        .uc-coin {
+            width: 24px;
+            height: 24px;
+            border-radius: 50%;
+            background: radial-gradient(circle at 30% 30%, #FBBF24, #D97706);
+            border: 1px solid #FEF3C7;
+            box-shadow: inset 0 0 4px rgba(0,0,0,0.5), 0 0 8px rgba(245, 158, 11, 0.5);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 700;
+            font-size: 10px;
+            color: #FFFBEB;
+            text-shadow: 1px 1px 0 rgba(146, 64, 14, 0.8);
+        }
+        
+        .uc-coin-large {
+            width: 48px;
+            height: 48px;
+            font-size: 18px;
+            border-width: 2px;
+        }
+
+        /* Phone Mockup */
+        .phone-mockup {
+            width: 390px;
+            height: 844px;
+            border: 14px solid #020617;
+            border-radius: 44px;
+            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.8), inset 0 0 0 1px #1E293B, inset 0 0 0 2px #0F172A;
+            overflow: hidden;
+            position: relative;
+            background-color: #0F172A; /* Deep Navy */
+        }
+        
+        /* Dynamic Island / Notch Simulation */
+        .dynamic-island {
+            position: absolute;
+            top: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 120px;
+            height: 28px;
+            background-color: #020617;
+            border-bottom-left-radius: 16px;
+            border-bottom-right-radius: 16px;
+            z-index: 50;
+        }
+
+        /* Hide Scrollbar */
+        .no-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+        .no-scrollbar {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+
+        /* Interactive Elements */
+        .glass-panel {
+            background: rgba(30, 41, 59, 0.7);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1px solid rgba(51, 65, 85, 0.8);
+        }
+
+        .active-tab {
+            color: var(--color-primary);
+        }
+        
+        .active-tab-indicator {
+            position: absolute;
+            top: -12px;
+            width: 32px;
+            height: 3px;
+            background-color: var(--color-primary);
+            border-radius: 2px;
+            box-shadow: 0 0 8px rgba(245, 158, 11, 0.6);
+        }
+    </style>
+</head>
+<body class="min-h-screen flex flex-col items-center justify-center py-10 px-4">
+
+    <!-- Header / Meta Info -->
+    <div class="max-w-xl w-full text-center mb-10">
+        <a href="index.html" class="inline-flex items-center text-textMuted hover:text-textPrimary transition-colors text-sm mb-4 cursor-pointer">
+            <i data-lucide="arrow-left" class="w-4 h-4 mr-1"></i> 返回總覽
+        </a>
+        <h1 class="text-3xl font-bold text-textPrimary mb-3 glow-text-gold tracking-tight">方案 D：暗黑科技派</h1>
+        <p class="text-textMuted">Dark Mode OLED — 極致深色背景、高對比度、細膩發光效果。散發尊榮與專業感的高級黑金風格。</p>
+    </div>
+
+    <!-- Phone Mockup -->
+    <div class="phone-mockup flex flex-col relative shadow-2xl">
+        <div class="dynamic-island"></div>
+
+        <!-- Top Navigation -->
+        <header class="pt-12 pb-4 px-5 flex justify-between items-center glass-panel sticky top-0 z-40 rounded-b-2xl">
+            <div class="flex items-center gap-2 cursor-pointer">
+                <div class="w-8 h-8 rounded-lg bg-surface flex items-center justify-center border border-border">
+                    <i data-lucide="zap" class="w-4 h-4 text-primary glow-text-gold"></i>
+                </div>
+                <span class="text-xl font-bold tracking-wide text-textPrimary glow-text-gold">UniEarn</span>
+            </div>
+            <div class="flex items-center gap-2 bg-surface px-3 py-1.5 rounded-full border border-border cursor-pointer hover:bg-surface/80 transition-colors">
+                <div class="uc-coin">U</div>
+                <span class="font-bold text-primary">50</span>
+            </div>
+        </header>
+
+        <!-- Main Scrollable Content -->
+        <main class="flex-1 overflow-y-auto no-scrollbar pb-28 px-4 pt-6 space-y-6">
+            
+            <!-- Wallet Preview Banner -->
+            <section class="bg-gradient-to-br from-surface to-bg border border-border rounded-2xl p-5 relative overflow-hidden cursor-pointer group">
+                <!-- Decorative background glow -->
+                <div class="absolute -right-6 -top-6 w-24 h-24 bg-primary/10 rounded-full blur-2xl"></div>
+                
+                <div class="flex justify-between items-center relative z-10">
+                    <div>
+                        <p class="text-sm text-textMuted mb-1">我的錢包資產</p>
+                        <div class="flex items-end gap-2">
+                            <h2 class="text-3xl font-bold text-primary glow-text-gold tracking-tight">1,250</h2>
+                            <span class="text-textMuted text-sm mb-1 font-medium">UC</span>
+                        </div>
+                    </div>
+                    <div class="uc-coin-large">UC</div>
+                </div>
+                <div class="mt-4 flex items-center text-sm text-cta font-medium">
+                    <span>提領或儲值</span>
+                    <i data-lucide="chevron-right" class="w-4 h-4 ml-1 group-hover:translate-x-1 transition-transform"></i>
+                </div>
+            </section>
+
+            <!-- Task Hall Section -->
+            <section>
+                <div class="flex justify-between items-center mb-4">
+                    <h3 class="text-lg font-semibold text-textPrimary flex items-center gap-2">
+                        <i data-lucide="compass" class="w-5 h-5 text-primary"></i> 任務大廳
+                    </h3>
+                    <span class="text-sm text-textMuted flex items-center cursor-pointer hover:text-textPrimary transition-colors">
+                        篩選 <i data-lucide="filter" class="w-3 h-3 ml-1"></i>
+                    </span>
+                </div>
+
+                <div class="space-y-3">
+                    <!-- Task Card 1 (Standard) -->
+                    <div class="bg-surface border border-border rounded-xl p-4 cursor-pointer hover:border-primary/50 transition-colors">
+                        <div class="flex justify-between items-start mb-2">
+                            <span class="px-2 py-1 bg-blue-900/30 text-blue-400 text-xs rounded border border-blue-900/50 font-medium">生活跑腿</span>
+                            <span class="text-xs text-textMuted">10分鐘前</span>
+                        </div>
+                        <h4 class="font-medium text-textPrimary text-base mb-1">幫忙排隊買限定限量便當</h4>
+                        <div class="flex items-center text-textMuted text-sm mb-3">
+                            <i data-lucide="map-pin" class="w-3.5 h-3.5 mr-1"></i> 綜合教學大樓 1F
+                        </div>
+                        <div class="flex justify-between items-center pt-3 border-t border-border/50">
+                            <div class="flex items-center gap-1">
+                                <div class="uc-coin" style="width:16px; height:16px; font-size:7px;">U</div>
+                                <span class="font-bold text-primary">120</span>
+                            </div>
+                            <span class="text-xs text-textMuted flex items-center"><i data-lucide="clock" class="w-3 h-3 mr-1"></i> 中午 12:00 前</span>
+                        </div>
+                    </div>
+
+                    <!-- Task Card 2 (Standard) -->
+                    <div class="bg-surface border border-border rounded-xl p-4 cursor-pointer hover:border-primary/50 transition-colors">
+                        <div class="flex justify-between items-start mb-2">
+                            <span class="px-2 py-1 bg-green-900/30 text-green-400 text-xs rounded border border-green-900/50 font-medium">課業輔導</span>
+                            <span class="text-xs text-textMuted">1小時前</span>
+                        </div>
+                        <h4 class="font-medium text-textPrimary text-base mb-1">微積分期中考考前急救</h4>
+                        <div class="flex items-center text-textMuted text-sm mb-3">
+                            <i data-lucide="map-pin" class="w-3.5 h-3.5 mr-1"></i> 圖書館 B1 討論室
+                        </div>
+                        <div class="flex justify-between items-center pt-3 border-t border-border/50">
+                            <div class="flex items-center gap-1">
+                                <div class="uc-coin" style="width:16px; height:16px; font-size:7px;">U</div>
+                                <span class="font-bold text-primary">500</span>
+                            </div>
+                            <span class="text-xs text-textMuted flex items-center"><i data-lucide="clock" class="w-3 h-3 mr-1"></i> 今晚 19:00</span>
+                        </div>
+                    </div>
+
+                    <!-- Task Card 3 (Expanded State) -->
+                    <div class="bg-surface border border-primary/40 rounded-xl p-4 shadow-[0_0_15px_rgba(245,158,11,0.05)] cursor-pointer">
+                        <div class="flex justify-between items-start mb-2">
+                            <span class="px-2 py-1 bg-purple-900/30 text-purple-400 text-xs rounded border border-purple-900/50 font-medium">問卷調查</span>
+                            <span class="text-xs text-primary font-medium flex items-center"><i data-lucide="flame" class="w-3 h-3 mr-1"></i> 急件</span>
+                        </div>
+                        <h4 class="font-medium text-textPrimary text-base mb-2">協助填寫 UI/UX 畢業專題問卷</h4>
+                        
+                        <div class="bg-bg rounded-lg p-3 mb-4 text-sm text-textMuted leading-relaxed border border-border">
+                            需要 5 位有使用過校園點餐系統的同學協助填寫問卷。約需花費 3 分鐘，填完請截圖最後畫面作為暗號驗證。
+                        </div>
+
+                        <div class="flex flex-col gap-2 mb-4 text-sm">
+                            <div class="flex items-center text-textPrimary">
+                                <i data-lucide="map-pin" class="w-4 h-4 mr-2 text-textMuted"></i> 線上任務
+                            </div>
+                            <div class="flex items-center text-textPrimary">
+                                <i data-lucide="shield-check" class="w-4 h-4 mr-2 text-textMuted"></i> 需暗號驗證
+                            </div>
+                            <div class="flex items-center text-textPrimary">
+                                <i data-lucide="user" class="w-4 h-4 mr-2 text-textMuted"></i> 發布者: @DesignStudent (4.9★)
+                            </div>
+                        </div>
+
+                        <div class="flex justify-between items-end mb-4">
+                            <div>
+                                <span class="text-xs text-textMuted block mb-1">任務報酬</span>
+                                <div class="flex items-center gap-1.5">
+                                    <div class="uc-coin">U</div>
+                                    <span class="font-bold text-2xl text-primary glow-text-gold">30</span>
+                                </div>
+                            </div>
+                            <div class="text-right">
+                                <span class="text-xs text-textMuted block mb-1">剩餘名額</span>
+                                <span class="text-sm font-medium text-textPrimary">2 / 5</span>
+                            </div>
+                        </div>
+
+                        <button class="w-full bg-cta hover:bg-cta/90 text-white font-medium py-3 rounded-lg flex items-center justify-center gap-2 glow-bg-purple transition-all active:scale-[0.98]">
+                            <i data-lucide="check-circle-2" class="w-5 h-5"></i>
+                            一鍵接單
+                        </button>
+                    </div>
+
+                </div>
+            </section>
+        </main>
+
+        <!-- Post Task FAB -->
+        <button class="absolute bottom-24 right-5 bg-cta text-white w-14 h-14 rounded-full flex items-center justify-center glow-bg-purple hover:scale-105 transition-transform cursor-pointer z-20 shadow-lg">
+            <i data-lucide="plus" class="w-7 h-7"></i>
+        </button>
+
+        <!-- Bottom Navigation -->
+        <nav class="absolute bottom-0 w-full glass-panel pb-8 pt-4 px-6 flex justify-between items-center z-30 rounded-t-3xl border-t border-border/50">
+            <div class="flex flex-col items-center gap-1 cursor-pointer text-textMuted hover:text-textPrimary transition-colors">
+                <i data-lucide="home" class="w-6 h-6"></i>
+                <span class="text-[10px] font-medium">首頁</span>
+            </div>
+            
+            <div class="flex flex-col items-center gap-1 cursor-pointer active-tab relative">
+                <div class="active-tab-indicator"></div>
+                <i data-lucide="layout-grid" class="w-6 h-6 text-primary glow-text-gold"></i>
+                <span class="text-[10px] font-medium text-primary">任務大廳</span>
+            </div>
+            
+            <div class="flex flex-col items-center gap-1 cursor-pointer text-textMuted hover:text-textPrimary transition-colors">
+                <i data-lucide="wallet" class="w-6 h-6"></i>
+                <span class="text-[10px] font-medium">錢包</span>
+            </div>
+            
+            <div class="flex flex-col items-center gap-1 cursor-pointer text-textMuted hover:text-textPrimary transition-colors">
+                <i data-lucide="user-circle" class="w-6 h-6"></i>
+                <span class="text-[10px] font-medium">我的</span>
+            </div>
+        </nav>
+    </div>
+
+    <!-- Initialize Lucide Icons -->
+    <script>
+        lucide.createIcons();
+    </script>
+</body>
+</html>
